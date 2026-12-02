@@ -1,4 +1,4 @@
-/* Rudolf — Jeremy Henry-Atohengbe — CSC 6370
+/* Rudolf: Jeremy Henry-Atohengbe; CSC 6370
  * Pure puzzle rules shared by the browser and repeatable Node checks.
  * A chain is a sequence of adjacent slides in one row or column.
  * Each elementary slide counts as one move, including inside a chain.

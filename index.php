@@ -1,5 +1,5 @@
 <?php
-/* Rudolf — Jeremy Henry-Atohengbe — CSC 6370 */
+/* Rudolf: Jeremy Henry-Atohengbe; CSC 6370 */
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -7,7 +7,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="color-scheme" content="light dark">
-    <title>Rudolf — Reindeer Games</title>
+    <title>Rudolf: Reindeer Games</title>
     <link rel="stylesheet" href="styles.css">
     <script src="puzzle.js" defer></script>
     <script src="app.js" defer></script>
