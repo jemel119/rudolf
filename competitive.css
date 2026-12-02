@@ -1,0 +1,126 @@
+/* Rudolf | Jeremy Henry-Atohengbe | CSC 6370 */
+
+.header-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+}
+
+.header-actions a {
+    color: var(--text);
+}
+
+.account-panel {
+    margin-bottom: 24px;
+}
+
+.account-forms {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px;
+    margin-bottom: 24px;
+}
+
+.account-forms h3 {
+    margin-top: 0;
+}
+
+.account-forms label,
+#match-settings label {
+    display: block;
+    margin: 14px 0 6px;
+    font-weight: 600;
+}
+
+.account-forms input {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--background);
+    color: var(--text);
+}
+
+.account-forms button,
+#match-settings button {
+    margin-top: 18px;
+}
+
+.competition-layout {
+    display: grid;
+    grid-template-columns: 260px minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+}
+
+fieldset {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+#cancel-match,
+#sync-match {
+    width: 100%;
+    margin-top: 12px;
+}
+
+#competitive-board {
+    max-width: 680px;
+    margin: auto;
+}
+
+.player-list {
+    padding-left: 20px;
+}
+
+.player-list li {
+    margin-bottom: 8px;
+    overflow-wrap: anywhere;
+}
+
+.rankings {
+    margin-top: 24px;
+}
+
+.table-scroll {
+    overflow: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+}
+
+caption {
+    padding: 12px 0;
+    text-align: left;
+    color: var(--muted);
+}
+
+th,
+td {
+    padding: 12px;
+    border: 1px solid var(--border);
+    text-align: left;
+    overflow-wrap: anywhere;
+}
+
+th {
+    background: var(--soft);
+}
+
+[hidden] {
+    display: none !important;
+}
+
+@media (max-width: 700px) {
+    .account-forms,
+    .competition-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
