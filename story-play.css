@@ -1,0 +1,84 @@
+/* Rudolf | Jeremy Henry-Atohengbe | CSC 6370 */
+
+.story-layout {
+    display: grid;
+    grid-template-columns: 300px minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+    margin-top: 24px;
+}
+
+.story-choices {
+    display: grid;
+    gap: 14px;
+    margin: 20px 0;
+}
+
+.story-choice {
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+}
+
+.story-choice button {
+    width: 100%;
+    text-align: left;
+}
+
+.story-choice p {
+    margin: 8px 0 0;
+}
+
+#story-board {
+    max-width: 680px;
+    margin: auto;
+}
+
+#story-reload {
+    margin-bottom: 4px;
+}
+
+#story-path,
+#story-narrative {
+    overflow-wrap: anywhere;
+}
+
+.tile.hint-tile {
+    border-color: var(--focus);
+    box-shadow: inset 0 0 0 3px var(--focus);
+}
+
+.preview-section {
+    margin-top: 22px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+}
+
+.solved-preview {
+    --preview-size: 3;
+    display: grid;
+    grid-template-columns: repeat(var(--preview-size), minmax(0, 1fr));
+    gap: 4px;
+    width: min(100%, 320px);
+    aspect-ratio: 1;
+}
+
+.preview-cell {
+    display: grid;
+    place-items: center;
+    min-width: 0;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--soft);
+    font-weight: 700;
+}
+
+.preview-cell.empty {
+    border-style: dashed;
+    background: var(--background);
+}
+
+@media (max-width: 900px) {
+    .story-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
