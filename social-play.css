@@ -1,0 +1,63 @@
+/* Rudolf | Jeremy Henry-Atohengbe | CSC 6370 */
+
+.social-layout {
+    display: grid;
+    grid-template-columns: 300px minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+    margin-top: 24px;
+}
+
+.social-form label,
+label[for="shared-selector"] {
+    display: block;
+    margin: 14px 0 6px;
+    font-weight: 600;
+}
+
+.social-form input {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--background);
+    color: var(--text);
+}
+
+.social-form button {
+    margin-top: 16px;
+}
+
+.social-list {
+    margin-top: 20px;
+}
+
+.friend-entry {
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.friend-entry p {
+    margin: 0 0 8px;
+    overflow-wrap: anywhere;
+}
+
+.shared-actions {
+    margin-top: 14px;
+}
+
+#shared-board {
+    max-width: 680px;
+    margin: auto;
+}
+
+#shared-description {
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 900px) {
+    .social-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
