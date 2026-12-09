@@ -15,6 +15,7 @@
 
     <script src="puzzle.js" defer></script>
     <script src="social-play.js" defer></script>
+    <script src="site.js" defer></script>
 </head>
 <body>
     <a class="skip-link" href="#main">Skip to shared workshop</a>
