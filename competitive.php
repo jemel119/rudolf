@@ -8,10 +8,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <title>Rudolf | Competitive Play</title>
+
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="competitive.css">
+
     <script src="puzzle.js" defer></script>
     <script src="competitive.js" defer></script>
+    <script src="site.js" defer></script>
 </head>
 <body>
     <a class="skip-link" href="#main">Skip to competitive play</a>
@@ -24,6 +27,7 @@
 
         <nav class="header-actions" aria-label="Page navigation">
             <a href="index.php">Practice</a>
+
             <button id="theme-toggle" type="button" aria-pressed="false">
                 Night theme
             </button>
@@ -46,7 +50,6 @@
 
         <section class="panel account-panel" aria-labelledby="account-title">
             <h2 id="account-title">Your account</h2>
-
             <p id="account-summary">Not signed in.</p>
 
             <div id="account-forms" class="account-forms">
@@ -73,9 +76,7 @@
                         required
                     >
 
-                    <button class="primary" type="submit">
-                        Sign in
-                    </button>
+                    <button class="primary" type="submit">Sign in</button>
                 </form>
 
                 <form id="register-form">
@@ -127,9 +128,7 @@
                 <button id="account-refresh" type="button">
                     Refresh account
                 </button>
-                <button id="logout" type="button" hidden>
-                    Sign out
-                </button>
+                <button id="logout" type="button" hidden>Sign out</button>
             </div>
         </section>
 

@@ -1,5 +1,5 @@
 <?php
-/* Rudolf: Jeremy Henry-Atohengbe; CSC 6370 */
+/* Rudolf | Jeremy Henry-Atohengbe | CSC 6370 */
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -7,10 +7,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="color-scheme" content="light dark">
-    <title>Rudolf: Reindeer Games</title>
+    <title>Rudolf | Reindeer Games</title>
+
     <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="competitive.css">
+
     <script src="puzzle.js" defer></script>
     <script src="app.js" defer></script>
+    <script src="site.js" defer></script>
 </head>
 <body>
     <a class="skip-link" href="#main">Skip to puzzle</a>
@@ -80,9 +84,11 @@
                 </div>
 
                 <h3>Sound</h3>
+
                 <button id="music" type="button" aria-pressed="false">
                     Start music
                 </button>
+
                 <p id="audio-status" class="help" role="status">
                     Sound is off.
                 </p>
@@ -104,9 +110,7 @@
                     </div>
                     <div>
                         <dt>Time</dt>
-                        <dd>
-                            <span id="timer">00:00</span>
-                        </dd>
+                        <dd><span id="timer">00:00</span></dd>
                     </div>
                     <div>
                         <dt>Board</dt>
@@ -157,6 +161,7 @@
                 >
 
                 <h3>How to play</h3>
+
                 <ol>
                     <li>Slide tiles into the empty space.</li>
                     <li>Arrange the numbers in ascending order.</li>
@@ -164,7 +169,7 @@
                 </ol>
 
                 <p class="help">
-                    New puzzles are shuffled using legal slides,
+                    New puzzles are shuffled using legal moves,
                     so every starting board is solvable.
                 </p>
             </aside>
@@ -172,9 +177,7 @@
     </main>
 
     <footer>
-        <p>
-            Rudolf · Jeremy Henry-Atohengbe · CSC 6370
-        </p>
+        <p>Rudolf | Jeremy Henry-Atohengbe | CSC 6370</p>
     </footer>
 
     <noscript>
