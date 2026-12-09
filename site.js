@@ -25,6 +25,7 @@
     let defaultsConsidered = false;
     let refreshTimer = null;
     let requestNumber = 0;
+    let activePalette = 'evergreen';
 
     function navigation() {
         const header = document.querySelector('.site-header');
@@ -55,7 +56,10 @@
         for (const [filename, label] of pages) {
             let link = Array.from(nav.querySelectorAll('a')).find(
                 candidate => {
-                    const url = new URL(candidate.href, window.location.href);
+                    const url = new URL(
+                        candidate.href,
+                        window.location.href
+                    );
 
                     return url.pathname.split('/').pop() === filename;
                 }
@@ -76,6 +80,25 @@
         header.style.flexWrap = 'wrap';
         nav.style.flex = '1 1 360px';
         nav.style.justifyContent = 'flex-end';
+    }
+
+    function loadCompetitiveFeedback() {
+        if (!document.querySelector('#competitive-board')) return;
+
+        if (document.querySelector('script[data-rudolf-feedback]')) return;
+
+        const script = document.createElement('script');
+        script.src = 'competitive-feedback.js';
+        script.dataset.rudolfFeedback = 'true';
+
+        script.addEventListener('error', () => {
+            preferenceStatus(
+                'Competitive sound and statistics could not load. ' +
+                'Reload the page to retry.'
+            );
+        });
+
+        document.head.append(script);
     }
 
     function preferenceStatus(message) {
@@ -103,9 +126,7 @@
             const response = await fetch(path, {
                 credentials: 'same-origin',
                 cache: 'no-store',
-                headers: {
-                    Accept: 'application/json'
-                },
+                headers: { Accept: 'application/json' },
                 signal: controller.signal
             });
 
@@ -160,8 +181,6 @@
         document.body.style.setProperty('--accent-text', colors[1]);
     }
 
-    let activePalette = 'evergreen';
-
     function applyInitialDefaults(profile) {
         if (defaultsConsidered) return;
 
@@ -179,7 +198,6 @@
             practiceSize.value = String(profile.settings.size);
             practiceScene.value = profile.effective.scene;
 
-            // Existing practice handlers remain responsible for board state.
             if (changedSize) {
                 practiceSize.dispatchEvent(
                     new Event('change', { bubbles: true })
@@ -256,10 +274,7 @@
 
     function queueAppearanceRefresh() {
         clearTimeout(refreshTimer);
-
-        refreshTimer = setTimeout(() => {
-            refreshAppearance();
-        }, 300);
+        refreshTimer = setTimeout(refreshAppearance, 300);
     }
 
     document.addEventListener('click', event => {
@@ -268,7 +283,6 @@
         if (event.target.closest(themeButtons.join(','))) {
             localThemeOverride = true;
 
-            // Existing page handlers change the day/night theme first.
             queueMicrotask(() => {
                 applyPalette(activePalette);
 
@@ -310,7 +324,7 @@
 
             let previous = element.textContent.trim().toLowerCase();
 
-            const observer = new MutationObserver(() => {
+            new MutationObserver(() => {
                 const current =
                     element.textContent.trim().toLowerCase();
 
@@ -322,9 +336,30 @@
                 }
 
                 previous = current;
+            }).observe(element, {
+                childList: true,
+                characterData: true,
+                subtree: true
             });
+        }
 
-            observer.observe(element, {
+        const completionMessage = document.querySelector('#game-message');
+
+        if (completionMessage) {
+            let previousMessage = completionMessage.textContent;
+
+            new MutationObserver(() => {
+                const current = completionMessage.textContent;
+
+                if (
+                    current !== previousMessage &&
+                    current.includes('Completion saved to MySQL')
+                ) {
+                    queueAppearanceRefresh();
+                }
+
+                previousMessage = current;
+            }).observe(completionMessage, {
                 childList: true,
                 characterData: true,
                 subtree: true
@@ -333,6 +368,7 @@
     }
 
     navigation();
+    loadCompetitiveFeedback();
     observeCompletion();
     refreshAppearance();
 })();
