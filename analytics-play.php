@@ -11,7 +11,9 @@
 
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="competitive.css">
+
     <script src="analytics-play.js" defer></script>
+    <script src="site.js" defer></script>
 
     <style>
         .insight-layout {
@@ -181,7 +183,9 @@
                     tabindex="0"
                 >
                     <table>
-                        <caption>Predicted completion time by difficulty</caption>
+                        <caption>
+                            Predicted completion time by difficulty
+                        </caption>
                         <thead>
                             <tr>
                                 <th scope="col">Difficulty</th>
@@ -287,7 +291,9 @@
     </footer>
 
     <noscript>
-        <p class="message">Enable JavaScript to view performance insights.</p>
+        <p class="message">
+            Enable JavaScript to view performance insights.
+        </p>
     </noscript>
 </body>
 </html>

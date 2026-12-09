@@ -6,16 +6,29 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
     <title>Rudolf | Your Winter Cabin</title>
+
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="competitive.css">
     <script src="cabin.js" defer></script>
+
     <style>
+        .site-header {
+            flex-wrap: wrap;
+        }
+
+        .site-header nav {
+            flex: 1 1 360px;
+            justify-content: flex-end;
+        }
+
         .cabin-layout {
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
             gap: 24px;
             align-items: start;
+            margin-top: 24px;
         }
 
         .cabin-form label {
@@ -49,6 +62,7 @@
 
         .gift p {
             margin: 8px 0;
+            overflow-wrap: anywhere;
         }
 
         #scene-preview {
@@ -83,6 +97,10 @@
         <nav class="header-actions" aria-label="Page navigation">
             <a href="index.php">Practice</a>
             <a href="competitive.php">Competitive play</a>
+            <a href="cabin.php" aria-current="page">Your cabin</a>
+            <a href="story-play.php">Christmas story</a>
+            <a href="social-play.php">Friends</a>
+            <a href="analytics-play.php">Performance insights</a>
         </nav>
     </header>
 
@@ -176,10 +194,12 @@
 
             <section class="panel" aria-labelledby="gifts-title">
                 <h2 id="gifts-title">Achievement gifts</h2>
+
                 <p class="help">
                     Claim an eligible gift after completing competitive puzzles.
                     Claiming the same gift again cannot create another award.
                 </p>
+
                 <div id="gift-list"></div>
             </section>
 
@@ -217,10 +237,12 @@
                 aria-labelledby="comparison-title"
             >
                 <h2 id="comparison-title">Shared with you</h2>
+
                 <p class="help">
-                    Compare the sender's earned gift with your own progress.
+                    Compare the sender’s earned gift with your own progress.
                     Up to 50 recent shares are shown.
                 </p>
+
                 <div id="shared-list"></div>
             </section>
         </div>
@@ -229,5 +251,9 @@
     <footer>
         <p>Rudolf | Jeremy Henry-Atohengbe | CSC 6370</p>
     </footer>
+
+    <noscript>
+        <p class="message">Enable JavaScript to use your winter cabin.</p>
+    </noscript>
 </body>
 </html>
