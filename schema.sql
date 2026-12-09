@@ -1,6 +1,4 @@
 -- Rudolf: Jeremy Henry-Atohengbe; CSC 6370
--- Execute inside your course-assigned database.
--- No CREATE DATABASE or USE statement is included.
 
 CREATE TABLE IF NOT EXISTS rudolf_users (
     id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,

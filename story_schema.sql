@@ -1,5 +1,4 @@
 -- Rudolf | Jeremy Henry-Atohengbe | CSC 6370
--- Execute inside your assigned Codd database.
 
 CREATE TABLE IF NOT EXISTS rudolf_story_progress (
     user_id INT UNSIGNED PRIMARY KEY,

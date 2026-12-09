@@ -1,5 +1,5 @@
 -- Rudolf | Jeremy Henry-Atohengbe | CSC 6370
--- Run inside your assigned Codd database after schema.sql.
+
 
 CREATE TABLE IF NOT EXISTS rudolf_appearance (
     user_id INT UNSIGNED PRIMARY KEY,

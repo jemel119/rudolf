@@ -1,5 +1,4 @@
 /* Rudolf: Jeremy Henry-Atohengbe; CSC 6370
- * Practice UI. Competitive results will be owned by the PHP API.
  */
 
 (function () {

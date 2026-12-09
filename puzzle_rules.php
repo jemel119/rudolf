@@ -1,8 +1,5 @@
 <?php
 /* Rudolf | Jeremy Henry-Atohengbe | CSC 6370
- *
- * Server-owned puzzle rules.
- * Chain operations are submitted as individual adjacent tile slides.
  */
 
 declare(strict_types=1);
